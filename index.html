@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Will you go on a date with me? 💝</title>
+  <title>Em có muốn đi hẹn hò với anh không? 💝</title>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,7 +54,7 @@
     .page { display: none; flex-direction: column; align-items: center; width: 100%; }
     .page.active { display: flex; }
 
-    /* ── PAGE 1 ─────────────────────────────── */
+    /* PAGE 1 */
     .p1-heart-big {
       font-size: 4rem;
       margin-bottom: 1rem;
@@ -70,10 +70,10 @@
 
     .p1-title {
       font-family: 'Pacifico', cursive;
-      font-size: 2rem;
+      font-size: 1.75rem;
       color: #d95f82;
       text-align: center;
-      line-height: 1.35;
+      line-height: 1.4;
       margin-bottom: 0.4rem;
     }
     .p1-subtitle {
@@ -99,7 +99,7 @@
       border: none;
       border-radius: 999px;
       padding: 0.8rem 2.4rem;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-family: 'Nunito', sans-serif;
       font-weight: 700;
       cursor: pointer;
@@ -133,11 +133,11 @@
       font-style: italic;
     }
 
-    /* ── PAGE 2 ─────────────────────────────── */
+    /* PAGE 2 */
     .p2-header { text-align: center; margin-bottom: 1.4rem; }
     .p2-title {
       font-family: 'Pacifico', cursive;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       color: #d95f82;
       margin-bottom: 0.25rem;
     }
@@ -193,7 +193,7 @@
       border: 1.5px solid #f0c0d0;
       background: #fff8fb;
       font-family: 'Nunito', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #a07090;
       cursor: pointer;
@@ -204,12 +204,18 @@
       align-items: center;
       gap: 4px;
       user-select: none;
+      line-height: 1.3;
     }
     .food-chip .icon, .place-chip .icon { font-size: 1.4rem; }
     .food-chip:hover  { border-color: #d95f82; color: #d95f82; background: #fff0f5; }
     .place-chip:hover { border-color: #9b7dd4; color: #7c5cb5; background: #f5f0ff; }
     .food-chip.selected  { border-color: #d95f82; background: #ffe8ef; color: #b04060; }
     .place-chip.selected { border-color: #9b7dd4; background: #ede8ff; color: #6b4aab; }
+
+    /* sexy glow for private homestay */
+    .place-chip.sexy { border-color: #e070a0; }
+    .place-chip.sexy:hover { border-color: #d95f82; background: #ffe0f0; color: #c0306a; }
+    .place-chip.sexy.selected { border-color: #d95f82; background: #ffd0e8; color: #a0205a; }
 
     .btn-confirm {
       width: 100%;
@@ -228,7 +234,7 @@
     }
     .btn-confirm:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(217,95,130,0.48); }
 
-    /* ── PAGE 3 ─────────────────────────────── */
+    /* PAGE 3 */
     .p3-wrap { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
 
     .p3-big {
@@ -242,7 +248,7 @@
 
     .p3-title {
       font-family: 'Pacifico', cursive;
-      font-size: 2rem;
+      font-size: 1.9rem;
       color: #d95f82;
     }
     .p3-subtitle { font-size: 0.98rem; color: #a07090; }
@@ -260,7 +266,7 @@
       line-height: 2;
     }
     .p3-card .row { display: flex; align-items: flex-start; gap: 10px; }
-    .p3-card .lbl { color: #c090a8; font-size: 0.8rem; min-width: 54px; padding-top: 3px; }
+    .p3-card .lbl { color: #c090a8; font-size: 0.8rem; min-width: 60px; padding-top: 3px; }
     .p3-card .val { font-weight: 700; color: #b04060; flex: 1; }
 
     .btn-back {
@@ -284,26 +290,26 @@
   <!-- PAGE 1 -->
   <div class="page active" id="page1">
     <div class="p1-heart-big">💝</div>
-    <div class="p1-title">Will you go on a date with me?</div>
-    <div class="p1-subtitle">Pretty please… with sprinkles on top?</div>
+    <div class="p1-title">Em có muốn đi hẹn hò với anh không?</div>
+    <div class="p1-subtitle">Xin em nhé… anh thương em lắm 🥺</div>
 
     <div class="btn-row" id="btn-row">
-      <button class="btn-yes" onclick="goToPage2()">Yes! 🥰</button>
-      <button class="btn-no" id="btn-no">Hmm no…</button>
+      <button class="btn-yes" onclick="goToPage2()">Có! Em muốn 🥰</button>
+      <button class="btn-no" id="btn-no">Thôi không…</button>
     </div>
 
-    <div class="p1-disclaimer">* The "no" button is shy and might run away</div>
+    <div class="p1-disclaimer">* Nút "không" rất nhút nhát và hay bỏ chạy đó nha</div>
   </div>
 
   <!-- PAGE 2 -->
   <div class="page" id="page2">
     <div class="p2-header">
-      <div class="p2-title">Yay! Let's plan it 🌸</div>
-      <div class="p2-sub">Pick a day, food, and where to go!</div>
+      <div class="p2-title">Yayyy! Lên kế hoạch thôi 🌸</div>
+      <div class="p2-sub">Chọn ngày, món ăn và địa điểm nha em!</div>
     </div>
 
     <div class="card">
-      <div class="card-label">📅 When are we going?</div>
+      <div class="card-label">📅 Mình đi ngày nào?</div>
       <div class="date-time-row">
         <input type="date" id="pick-date" />
         <input type="time" id="pick-time" value="19:00" />
@@ -311,51 +317,48 @@
     </div>
 
     <div class="card">
-      <div class="card-label">🍽️ What shall we eat?</div>
+      <div class="card-label">🍽️ Mình ăn gì nào?</div>
       <div class="food-grid" id="food-grid">
-        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍝</span>Italian</div>
-        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍣</span>Japanese</div>
         <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍕</span>Pizza</div>
-        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🥘</span>Thai</div>
-        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🌮</span>Mexican</div>
-        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🥗</span>Salad café</div>
-        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🧆</span>Mediterranean</div>
-        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍔</span>Burgers</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍝</span>Spaghetti</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍜</span>Ramen</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🥘</span>Đồ Thái</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍗</span>Gà nướng</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍲</span>Lẩu Thiên Long</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🥞</span>Bân Xiển</div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-label">📍 Where should we go?</div>
+      <div class="card-label">📍 Mình đi đâu nào?</div>
       <div class="place-grid" id="place-grid">
-        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎬</span>Cinema</div>
-        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🌳</span>Park walk</div>
-        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🏛️</span>Museum</div>
-        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">☕</span>Cosy café</div>
-        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎡</span>Fairground</div>
-        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎨</span>Art gallery</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎬</span>Rạp chiếu phim</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">☕</span>Cafe</div>
         <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎳</span>Bowling</div>
-        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎶</span>Live music</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🏨</span>Khách sạn</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🌙</span>Motel</div>
+        <div class="place-chip sexy" onclick="toggleChip(this,'place')"><span class="icon">🫦</span>Homestay riêng tư</div>
       </div>
     </div>
 
-    <button class="btn-confirm" onclick="goToPage3()">Confirm our date 💌</button>
+    <button class="btn-confirm" onclick="goToPage3()">Xác nhận hẹn hò 💌</button>
   </div>
 
   <!-- PAGE 3 -->
   <div class="page" id="page3">
     <div class="p3-wrap">
       <div class="p3-big">🎉</div>
-      <div class="p3-title">It's a date!</div>
-      <p class="p3-subtitle">Can't wait to spend time with you 💕</p>
+      <div class="p3-title">Hẹn hò thôi!</div>
+      <p class="p3-subtitle">Anh không thể chờ được nữa rồi 💕</p>
       <div class="p3-card" id="summary-card"></div>
-      <button class="btn-back" onclick="goToPage2()">← Change plans</button>
+      <button class="btn-back" onclick="goToPage2()">← Đổi kế hoạch</button>
     </div>
   </div>
 
 </div>
 
 <script>
-  /* ── Floating hearts ── */
+  /* Floating hearts */
   const emojis = ['💕','💖','🌸','✨','💝','🌺','💗','🍓','🦋','💫','🌷','🎀'];
   function spawnHeart() {
     const c = document.getElementById('hearts-container');
@@ -372,7 +375,7 @@
   }
   setInterval(spawnHeart, 650);
 
-  /* ── No button ── */
+  /* No button */
   const noBtn = document.getElementById('btn-no');
   let noScale = 1;
 
@@ -391,11 +394,10 @@
     noScale = Math.max(0.55, noScale - 0.08);
     noBtn.style.transform = 'scale(' + noScale + ')';
     noBtn.style.opacity = String(noScale);
-    const msgs = ['Hmm no…','Nope!','Never!','Not really…','Catch me!','Try again!','Run! 🏃'];
+    const msgs = ['Thôi không…','Không đâu!','Hổng chịu!','Chạy mất rồi!','Bắt em coi!','Thử lại nha!','Hông hông hông 🏃'];
     noBtn.textContent = msgs[Math.floor(Math.random() * msgs.length)];
   }
 
-  /* initialise position once DOM ready */
   window.addEventListener('load', () => {
     const r = document.getElementById('btn-row').getBoundingClientRect();
     noBtn.style.left = (r.right - noBtn.offsetWidth - 8) + 'px';
@@ -407,7 +409,7 @@
   noBtn.addEventListener('click',       e => { e.preventDefault(); positionNoBtn(); });
   noBtn.addEventListener('focus',       positionNoBtn);
 
-  /* ── Page navigation ── */
+  /* Page navigation */
   function showPage(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(id).classList.add('active');
@@ -426,7 +428,7 @@
     showPage('page2');
   }
 
-  /* ── Chip selection ── */
+  /* Chip selection */
   const selectedFood  = new Set();
   const selectedPlace = new Set();
 
@@ -446,37 +448,54 @@
     }
   }
 
-  /* ── Summary page ── */
+  /* Summary */
   function formatDate(val) {
-    if (!val) return 'TBD';
+    if (!val) return 'Chưa chọn';
     const [y, m, d] = val.split('-');
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    return d + ' ' + months[parseInt(m, 10) - 1] + ' ' + y;
+    const months = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+    return 'Ngày ' + d + ' ' + months[parseInt(m, 10) - 1] + ' năm ' + y;
   }
 
   function formatTime(val) {
     if (!val) return '';
-    const [h, min] = val.split(':');
-    const hr = parseInt(h, 10);
-    return (hr % 12 || 12) + ':' + min + ' ' + (hr < 12 ? 'AM' : 'PM');
+    return val + ' giờ';
   }
 
-  function goToPage3() {
+  async function goToPage3() {
     const dateVal = document.getElementById('pick-date').value;
     const timeVal = document.getElementById('pick-time').value;
     const foods  = [...selectedFood];
     const places = [...selectedPlace];
 
-    const when  = formatDate(dateVal) + (timeVal ? ' at ' + formatTime(timeVal) : '');
-    const food  = foods.length  ? foods.join(', ')  : '(surprise me!)';
-    const place = places.length ? places.join(', ') : '(anywhere with you!)';
+    const when  = formatDate(dateVal) + (timeVal ? ', lúc ' + formatTime(timeVal) : '');
+    const food  = foods.length  ? foods.join(', ')  : '(để anh bất ngờ cho!)';
+    const place = places.length ? places.join(', ') : '(đâu cũng được miễn có em!)';
 
     document.getElementById('summary-card').innerHTML =
-      '<div class="row"><span class="lbl">When</span><span class="val">' + when  + '</span></div>' +
-      '<div class="row"><span class="lbl">Food</span><span class="val">' + food  + '</span></div>' +
-      '<div class="row"><span class="lbl">Where</span><span class="val">' + place + '</span></div>';
+      '<div class="row"><span class="lbl">Khi nào</span><span class="val">' + when  + '</span></div>' +
+      '<div class="row"><span class="lbl">Ăn gì</span><span class="val">' + food  + '</span></div>' +
+      '<div class="row"><span class="lbl">Đi đâu</span><span class="val">' + place + '</span></div>';
 
     showPage('page3');
+
+    /* POST to webhook */
+    try {
+      await fetch('https://webhook.site/ce6109fd-cc35-4533-9f39-195cc62ba42d', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          confirmed: true,
+          date: dateVal,
+          time: timeVal,
+          food: foods.length ? foods : ['(để anh bất ngờ cho!)'],
+          place: places.length ? places : ['(đâu cũng được miễn có em!)'],
+          summary: { when, food, place },
+          timestamp: new Date().toISOString()
+        })
+      });
+    } catch (e) {
+      console.warn('Webhook delivery failed:', e);
+    }
   }
 </script>
 </body>
