@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you go on a date with me? 💝</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5 0%, #fce4f0 40%, #f0e8ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      padding: 2rem 1rem;
+    }
+
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0;
+      animation: floatUp 5s ease-in infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(80px) scale(0.5); }
+      20%  { opacity: 0.75; }
+      80%  { opacity: 0.4; }
+      100% { opacity: 0; transform: translateY(-300px) scale(1.3) rotate(25deg); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page { display: none; flex-direction: column; align-items: center; width: 100%; }
+    .page.active { display: flex; }
+
+    /* ── PAGE 1 ─────────────────────────────── */
+    .p1-heart-big {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%      { transform: scale(1.18); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.12); }
+      56%      { transform: scale(1); }
+    }
+
+    .p1-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: #d95f82;
+      text-align: center;
+      line-height: 1.35;
+      margin-bottom: 0.4rem;
+    }
+    .p1-subtitle {
+      font-size: 1rem;
+      color: #a07090;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 56px;
+      width: 100%;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #f093b0, #d95f82);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 2.4rem;
+      font-size: 1.15rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(217,95,130,0.38);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-yes:hover { transform: scale(1.07); box-shadow: 0 6px 24px rgba(217,95,130,0.52); }
+    .btn-yes:active { transform: scale(0.97); }
+
+    .btn-no {
+      background: #fff;
+      color: #b08090;
+      border: 1.5px solid #f0c0d0;
+      border-radius: 999px;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.95rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      position: fixed;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      z-index: 999;
+    }
+
+    .p1-disclaimer {
+      font-size: 0.78rem;
+      color: #c090a8;
+      margin-top: 1.6rem;
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* ── PAGE 2 ─────────────────────────────── */
+    .p2-header { text-align: center; margin-bottom: 1.4rem; }
+    .p2-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.65rem;
+      color: #d95f82;
+      margin-bottom: 0.25rem;
+    }
+    .p2-sub { font-size: 0.9rem; color: #a07090; }
+
+    .card {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(240,180,210,0.45);
+      border-radius: 18px;
+      padding: 1.2rem 1.4rem;
+      width: 100%;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 14px rgba(217,95,130,0.08);
+    }
+    .card-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: #d95f82;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .date-time-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .date-time-row input {
+      flex: 1;
+      min-width: 130px;
+      border-radius: 10px;
+      border: 1.5px solid #f0c0d0;
+      padding: 0.55rem 0.8rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: #5a3040;
+      background: #fff8fb;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .date-time-row input:focus {
+      border-color: #d95f82;
+      box-shadow: 0 0 0 3px rgba(217,95,130,0.14);
+    }
+
+    .food-grid, .place-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .food-chip, .place-chip {
+      padding: 0.55rem 0.4rem;
+      border-radius: 12px;
+      border: 1.5px solid #f0c0d0;
+      background: #fff8fb;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #a07090;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+    .food-chip .icon, .place-chip .icon { font-size: 1.4rem; }
+    .food-chip:hover  { border-color: #d95f82; color: #d95f82; background: #fff0f5; }
+    .place-chip:hover { border-color: #9b7dd4; color: #7c5cb5; background: #f5f0ff; }
+    .food-chip.selected  { border-color: #d95f82; background: #ffe8ef; color: #b04060; }
+    .place-chip.selected { border-color: #9b7dd4; background: #ede8ff; color: #6b4aab; }
+
+    .btn-confirm {
+      width: 100%;
+      background: linear-gradient(135deg, #f093b0, #d95f82);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem;
+      font-size: 1.05rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.4rem;
+      box-shadow: 0 4px 18px rgba(217,95,130,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-confirm:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(217,95,130,0.48); }
+
+    /* ── PAGE 3 ─────────────────────────────── */
+    .p3-wrap { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+    .p3-big {
+      font-size: 4.5rem;
+      animation: popIn 0.55s cubic-bezier(0.17,0.89,0.32,1.49) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .p3-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: #d95f82;
+    }
+    .p3-subtitle { font-size: 0.98rem; color: #a07090; }
+
+    .p3-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(240,180,210,0.45);
+      border-radius: 18px;
+      padding: 1.3rem 1.8rem;
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 2px 14px rgba(217,95,130,0.08);
+      font-size: 0.95rem;
+      line-height: 2;
+    }
+    .p3-card .row { display: flex; align-items: flex-start; gap: 10px; }
+    .p3-card .lbl { color: #c090a8; font-size: 0.8rem; min-width: 54px; padding-top: 3px; }
+    .p3-card .val { font-weight: 700; color: #b04060; flex: 1; }
+
+    .btn-back {
+      font-size: 0.82rem;
+      color: #c090a8;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      margin-top: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="app">
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div class="p1-heart-big">💝</div>
+    <div class="p1-title">Will you go on a date with me?</div>
+    <div class="p1-subtitle">Pretty please… with sprinkles on top?</div>
+
+    <div class="btn-row" id="btn-row">
+      <button class="btn-yes" onclick="goToPage2()">Yes! 🥰</button>
+      <button class="btn-no" id="btn-no">Hmm no…</button>
+    </div>
+
+    <div class="p1-disclaimer">* The "no" button is shy and might run away</div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="p2-header">
+      <div class="p2-title">Yay! Let's plan it 🌸</div>
+      <div class="p2-sub">Pick a day, food, and where to go!</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">📅 When are we going?</div>
+      <div class="date-time-row">
+        <input type="date" id="pick-date" />
+        <input type="time" id="pick-time" value="19:00" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">🍽️ What shall we eat?</div>
+      <div class="food-grid" id="food-grid">
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍝</span>Italian</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍣</span>Japanese</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍕</span>Pizza</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🥘</span>Thai</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🌮</span>Mexican</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🥗</span>Salad café</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🧆</span>Mediterranean</div>
+        <div class="food-chip" onclick="toggleChip(this,'food')"><span class="icon">🍔</span>Burgers</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">📍 Where should we go?</div>
+      <div class="place-grid" id="place-grid">
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎬</span>Cinema</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🌳</span>Park walk</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🏛️</span>Museum</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">☕</span>Cosy café</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎡</span>Fairground</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎨</span>Art gallery</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎳</span>Bowling</div>
+        <div class="place-chip" onclick="toggleChip(this,'place')"><span class="icon">🎶</span>Live music</div>
+      </div>
+    </div>
+
+    <button class="btn-confirm" onclick="goToPage3()">Confirm our date 💌</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <div class="p3-wrap">
+      <div class="p3-big">🎉</div>
+      <div class="p3-title">It's a date!</div>
+      <p class="p3-subtitle">Can't wait to spend time with you 💕</p>
+      <div class="p3-card" id="summary-card"></div>
+      <button class="btn-back" onclick="goToPage2()">← Change plans</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  /* ── Floating hearts ── */
+  const emojis = ['💕','💖','🌸','✨','💝','🌺','💗','🍓','🦋','💫','🌷','🎀'];
+  function spawnHeart() {
+    const c = document.getElementById('hearts-container');
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 92 + '%';
+    h.style.bottom = '-40px';
+    h.style.fontSize = (0.9 + Math.random() * 1) + 'rem';
+    h.style.animationDuration = (3.5 + Math.random() * 3) + 's';
+    h.style.animationDelay = (Math.random() * 0.8) + 's';
+    c.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+  setInterval(spawnHeart, 650);
+
+  /* ── No button ── */
+  const noBtn = document.getElementById('btn-no');
+  let noScale = 1;
+
+  function positionNoBtn() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const w = noBtn.offsetWidth;
+    const h = noBtn.offsetHeight;
+    const margin = 16;
+    const rx = margin + Math.random() * Math.max(0, vw - w - margin * 2);
+    const ry = margin + Math.random() * Math.max(0, vh - h - margin * 2);
+    noBtn.style.left = rx + 'px';
+    noBtn.style.top  = ry + 'px';
+    noBtn.style.right = 'auto';
+    noBtn.style.bottom = 'auto';
+    noScale = Math.max(0.55, noScale - 0.08);
+    noBtn.style.transform = 'scale(' + noScale + ')';
+    noBtn.style.opacity = String(noScale);
+    const msgs = ['Hmm no…','Nope!','Never!','Not really…','Catch me!','Try again!','Run! 🏃'];
+    noBtn.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  }
+
+  /* initialise position once DOM ready */
+  window.addEventListener('load', () => {
+    const r = document.getElementById('btn-row').getBoundingClientRect();
+    noBtn.style.left = (r.right - noBtn.offsetWidth - 8) + 'px';
+    noBtn.style.top  = (r.top + (r.height - noBtn.offsetHeight) / 2) + 'px';
+  });
+
+  noBtn.addEventListener('mouseover',   positionNoBtn);
+  noBtn.addEventListener('touchstart',  e => { e.preventDefault(); positionNoBtn(); }, { passive: false });
+  noBtn.addEventListener('click',       e => { e.preventDefault(); positionNoBtn(); });
+  noBtn.addEventListener('focus',       positionNoBtn);
+
+  /* ── Page navigation ── */
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToPage2() {
+    if (!document.getElementById('pick-date').value) {
+      const t = new Date();
+      t.setDate(t.getDate() + 1);
+      document.getElementById('pick-date').value =
+        t.getFullYear() + '-' +
+        String(t.getMonth() + 1).padStart(2, '0') + '-' +
+        String(t.getDate()).padStart(2, '0');
+    }
+    showPage('page2');
+  }
+
+  /* ── Chip selection ── */
+  const selectedFood  = new Set();
+  const selectedPlace = new Set();
+
+  function toggleChip(el, type) {
+    const set = type === 'food' ? selectedFood : selectedPlace;
+    const key = el.textContent.trim();
+    if (el.classList.contains('selected')) {
+      el.classList.remove('selected');
+      set.delete(key);
+    } else {
+      if (type === 'place') {
+        document.querySelectorAll('#place-grid .place-chip').forEach(c => c.classList.remove('selected'));
+        set.clear();
+      }
+      el.classList.add('selected');
+      set.add(key);
+    }
+  }
+
+  /* ── Summary page ── */
+  function formatDate(val) {
+    if (!val) return 'TBD';
+    const [y, m, d] = val.split('-');
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return d + ' ' + months[parseInt(m, 10) - 1] + ' ' + y;
+  }
+
+  function formatTime(val) {
+    if (!val) return '';
+    const [h, min] = val.split(':');
+    const hr = parseInt(h, 10);
+    return (hr % 12 || 12) + ':' + min + ' ' + (hr < 12 ? 'AM' : 'PM');
+  }
+
+  function goToPage3() {
+    const dateVal = document.getElementById('pick-date').value;
+    const timeVal = document.getElementById('pick-time').value;
+    const foods  = [...selectedFood];
+    const places = [...selectedPlace];
+
+    const when  = formatDate(dateVal) + (timeVal ? ' at ' + formatTime(timeVal) : '');
+    const food  = foods.length  ? foods.join(', ')  : '(surprise me!)';
+    const place = places.length ? places.join(', ') : '(anywhere with you!)';
+
+    document.getElementById('summary-card').innerHTML =
+      '<div class="row"><span class="lbl">When</span><span class="val">' + when  + '</span></div>' +
+      '<div class="row"><span class="lbl">Food</span><span class="val">' + food  + '</span></div>' +
+      '<div class="row"><span class="lbl">Where</span><span class="val">' + place + '</span></div>';
+
+    showPage('page3');
+  }
+</script>
+</body>
+</html>
